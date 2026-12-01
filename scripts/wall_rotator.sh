@@ -115,6 +115,9 @@ download_random_wallpaper() {
     # List of cool, high-aesthetic keywords.
     local keywords=("minimalist" "cyberpunk" "space" "pixel art" "synthwave" "vector" "landscape" "nature" "cityscape" "abstract" "futuristic" "illustration" "dark")
     local rand_keyword="${keywords[RANDOM % ${#keywords[@]}]}"
+    # URL-encode the keyword; raw spaces make curl reject the request.
+    local rand_keyword_enc
+    rand_keyword_enc=$(printf '%s' "$rand_keyword" | jq -sRr @uri)
 
     # List of toplist time ranges.
     local ranges=("1w" "1M" "3M" "6M" "1y")
@@ -134,12 +137,12 @@ download_random_wallpaper() {
         # Curated aesthetic keyword search, sorted by high popularity metrics.
         local sorts=("toplist" "views" "favorites")
         local rand_sort="${sorts[RANDOM % ${#sorts[@]}]}"
-        api_url="https://wallhaven.cc/api/v1/search?q=${rand_keyword}&sorting=${rand_sort}&purity=100&atleast=${RESOLUTION}&page=${rand_page}"
+        api_url="https://wallhaven.cc/api/v1/search?q=${rand_keyword_enc}&sorting=${rand_sort}&purity=100&atleast=${RESOLUTION}&page=${rand_page}"
     fi
 
     # Fetch API response.
     local response
-    response=$(curl -s --connect-timeout 6 "$api_url")
+    response=$(curl -s --connect-timeout 6 --max-time 20 "$api_url")
 
     # Check data array length.
     local length
@@ -148,7 +151,7 @@ download_random_wallpaper() {
     # If the page was out of bounds, fallback to page 1.
     if [ -z "$length" ] || [ "$length" -eq 0 ]; then
         api_url=$(echo "$api_url" | sed 's/page=[0-9]*/page=1/')
-        response=$(curl -s --connect-timeout 6 "$api_url")
+        response=$(curl -s --connect-timeout 6 --max-time 20 "$api_url")
         length=$(echo "$response" | jq '.data | length' 2>/dev/null)
     fi
 

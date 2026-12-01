@@ -123,15 +123,15 @@ for script in wall_rotator.sh wall_fav_lib.sh fav_wall.sh download_wall.sh docto
 done
 
 # --- wallpapers -------------------------------------------------------------
-if [ "$WITH_WALLPAPERS" -eq 1 ]; then
-    # A dangling symlink (usually an unmounted offload drive) cannot receive
-    # files. Mirror wall_fav_lib.sh and use the local fallback instead.
-    if [ -L "$FAV_DIR" ] && [ ! -d "$FAV_DIR" ]; then
-        say "Warning: $FAV_DIR is a dangling symlink (offload drive not mounted)."
-        say "         Using $CONFIG_DIR/wall_favorites_local instead."
-        FAV_DIR="$CONFIG_DIR/wall_favorites_local"
-    fi
+# A dangling symlink (usually an unmounted offload drive) cannot receive
+# files. Mirror wall_fav_lib.sh and use the local fallback instead.
+if [ -L "$FAV_DIR" ] && [ ! -d "$FAV_DIR" ]; then
+    say "Warning: $FAV_DIR is a dangling symlink (offload drive not mounted)."
+    say "         Using $CONFIG_DIR/wall_favorites_local instead."
+    FAV_DIR="$CONFIG_DIR/wall_favorites_local"
+fi
 
+if [ "$WITH_WALLPAPERS" -eq 1 ]; then
     say "Installing wallpapers (about 1.9 GB; use --no-wallpapers to skip)..."
     run mkdir -p "$FAV_DIR" "$CACHE_DIR"
 
