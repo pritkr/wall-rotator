@@ -1,0 +1,17 @@
+[Unit]
+Description=Wallpaper rotator (Hyprland/Wayland)
+Documentation=https://github.com/pritkr/wall-rotator
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=@SCRIPTS_DIR@/wall_rotator.sh
+Restart=on-failure
+RestartSec=10
+# Uncomment and adjust to override the defaults:
+# Environment=WALL_ROTATOR_INTERVAL=300
+# Environment=WALL_ROTATOR_RESOLUTION=2560x1440
+
+[Install]
+WantedBy=graphical-session.target

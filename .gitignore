@@ -1,0 +1,11 @@
+# Runtime state
+*.log
+.playlist
+.playlist_total
+.fav_wall.lock
+*.tmp
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp

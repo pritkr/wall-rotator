@@ -1,0 +1,7 @@
+# Classic Hyprland config snippet.
+# Merge these lines into ~/.config/hypr/hyprland.conf.
+
+exec-once = ~/.config/hypr/scripts/wall_rotator.sh
+
+bind = SUPER, T, exec, pkill -USR1 -f wall_rotator.sh
+bind = SUPER SHIFT, T, exec, ~/.config/hypr/scripts/fav_wall.sh

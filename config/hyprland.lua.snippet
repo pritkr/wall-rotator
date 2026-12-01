@@ -1,0 +1,11 @@
+# Hyprland Lua config snippet (Hyprland 0.5x+ with hyprland.lua).
+# Merge these lines into ~/.config/hypr/hyprland.lua.
+
+-- Start the rotator once per compositor session.
+hl.exec_cmd("~/.config/hypr/scripts/wall_rotator.sh &")
+
+-- Force a new wallpaper immediately.
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("pkill -USR1 -f wall_rotator.sh"))
+
+-- Favorite/unfavorite the wallpaper currently on screen.
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/fav_wall.sh"))
