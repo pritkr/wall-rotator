@@ -195,3 +195,9 @@ if [ "$WITH_WALLPAPERS" -eq 1 ]; then
     say ""
     say "Collection installed: 480 bundled wallpapers + 7 workspace images + 1 lock wallpaper."
 fi
+
+if [ "$FAV_DIR" != "$CONFIG_DIR/wall_favorites" ]; then
+    say ""
+    say "Custom favorites directory in use. Start the rotator with:"
+    say "  WALL_FAV_PRIMARY='$FAV_DIR' $SCRIPTS_DIR/wall_rotator.sh &"
+fi

@@ -58,7 +58,7 @@ Options:
 | Flag | Effect |
 | --- | --- |
 | `--no-wallpapers` | Scripts only; skip the 1.9 GB collection |
-| `--favorites <dir>` | Install the collection somewhere else |
+| `--favorites <dir>` | Install the collection somewhere else (also export `WALL_FAV_PRIMARY=<dir>` when starting the rotator) |
 | `--force` | Overwrite existing scripts and wallpapers |
 | `--dry-run` | Print actions without changing anything |
 | `--systemd` | Install and start a systemd user service |
